@@ -1284,7 +1284,10 @@ fn render(c: &mut Canvas, app: &AppState) {
                 }
             } else {
                 c.draw_str(pad + 20, top_y + 48, "# TRIBUTE.MD", C_GOLD);
-                c.draw_str(pad + 20, top_y + 82, "[Miejsce zarezerwowane wylacznie na osobisty tekst Marcina]", C_TEXT);
+                c.draw_str(pad + 20, top_y + 82, "Not everyone has to be understood right away.", C_TEXT);
+                c.draw_str(pad + 20, top_y + 104, "Some are simply too brilliant to be understood at first.", C_TEXT);
+                c.draw_str(pad + 20, top_y + 136, "Terry - respect, and rest in peace, brother.", C_CYAN);
+                c.draw_str(pad + 20, top_y + 168, "-- Marcin Szul", C_GOLD);
             }
             c.draw_str(pad + 20, top_y + content_h - 42, "Read-only for AI agents. Edit directly on FAT32 USB: \\TEMPLE\\TRIBUTE.MD", C_MUTED);
         }

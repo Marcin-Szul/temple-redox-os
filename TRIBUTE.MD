@@ -1,3 +1,8 @@
 # TRIBUTE.MD
 
-[Miejsce zarezerwowane wylacznie na osobisty tekst Marcina Szula]
+Not everyone has to be understood right away.
+Some are simply too brilliant to be understood at first.
+
+Terry - respect, and rest in peace, brother.
+
+-- Marcin Szul

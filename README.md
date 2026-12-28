@@ -1,8 +1,11 @@
 # `temple-redox-os`
 
+[![CI](https://github.com/Marcin-Szul/temple-redox-os/actions/workflows/ci.yml/badge.svg)](https://github.com/Marcin-Szul/temple-redox-os/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+
 **A pure-Rust, MIT-licensed tribute combining the simplicity of Terry A. Davis's `DolDoc` workflow with the unmodified upstream [Redox OS 0.9.0](https://gitlab.redox-os.org/redox-os/redox) Ring-0 microkernel (by Jeremy Soller & contributors).**
 
-> Personal dedication: see [`TRIBUTE.MD`](./TRIBUTE.MD) (reserved exclusively for Marcin Szul's personal words).
+> *"Not everyone has to be understood right away. Some are simply too brilliant to be understood at first. Terry — respect, and rest in peace, brother."* — **Marcin Szul** ([`TRIBUTE.MD`](./TRIBUTE.MD))
 
 ---
 
