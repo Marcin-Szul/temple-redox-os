@@ -1120,10 +1120,28 @@ mod tests {
         let provisioned = std::env::temp_dir().join(format!("temple_sk_prov_{}", std::process::id()));
         let _ = std::fs::remove_file(&provisioned);
         let gen_key = SessionKey::provision_to_file(&provisioned).expect("CSPRNG provision");
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let mode = std::fs::metadata(&provisioned)
+                .expect("metadata")
+                .permissions()
+                .mode()
+                & 0o777;
+            assert_eq!(mode, 0o400);
+        }
         let reloaded = SessionKey::from_file_strict(&provisioned).expect("reload strict");
         assert_eq!(gen_key.as_bytes(), reloaded.as_bytes());
         assert_eq!(gen_key.as_bytes().len(), MIN_SESSION_KEY_BYTES);
         let _ = std::fs::remove_file(&provisioned);
+
+        let missing_parent = std::env::temp_dir()
+            .join(format!("temple_sk_nonexistent_{}", std::process::id()))
+            .join("session.key");
+        assert!(matches!(
+            SessionKey::provision_to_file(&missing_parent),
+            Err(SessionKeyErr::Io(_))
+        ));
     }
 }
 
@@ -1209,40 +1227,72 @@ impl SessionKey {
         Self::from_bytes(&buf)
     }
 
-    /// Atomically provisions a fresh CSPRNG key to `path` with mode `0o400` and durable `sync_all`.
+    /// Atomically provisions a fresh CSPRNG key to `path` using an unpredictable `create_new`
+    /// temp file created directly with mode `0o400`, durable `sync_all`, atomic rename, and
+    /// mandatory fail-closed parent-directory `sync_all`.
     pub fn provision_to_file(path: &std::path::Path) -> Result<Self, SessionKeyErr> {
-        use std::io::Write;
+        use std::io::{Read, Write};
         let key = Self::generate_os_csprng()?;
         let parent = path
             .parent()
             .filter(|p| !p.as_os_str().is_empty())
             .unwrap_or_else(|| std::path::Path::new("."));
+
+        // Draw 16 unpredictable CSPRNG bytes for the temp filename (no predictable PID-only path).
+        let mut rand_bytes = [0u8; 16];
+        let mut rng = std::fs::File::open("/dev/urandom")
+            .map_err(|e| SessionKeyErr::Io(e.to_string()))?;
+        rng.read_exact(&mut rand_bytes)
+            .map_err(|e| SessionKeyErr::Io(e.to_string()))?;
+        let mut rand_hex = String::with_capacity(32);
+        for b in &rand_bytes {
+            use fmt::Write as _;
+            let _ = write!(&mut rand_hex, "{b:02x}");
+        }
+
         let tmp_name = format!(
-            ".{}.tmp.{}",
+            ".{}.tmp.{}.{}",
             path.file_name()
                 .and_then(|n| n.to_str())
                 .unwrap_or("session.key"),
-            std::process::id()
+            std::process::id(),
+            rand_hex
         );
         let tmp_path = parent.join(tmp_name);
-        let mut f = std::fs::OpenOptions::new()
-            .write(true)
-            .create(true)
-            .truncate(true)
-            .open(&tmp_path)
-            .map_err(|e| SessionKeyErr::Io(e.to_string()))?;
-        f.write_all(key.as_bytes())
-            .map_err(|e| SessionKeyErr::Io(e.to_string()))?;
+
+        let mut opts = std::fs::OpenOptions::new();
+        opts.write(true).create_new(true);
         #[cfg(unix)]
         {
-            use std::os::unix::fs::PermissionsExt;
-            f.set_permissions(std::fs::Permissions::from_mode(0o400))
-                .map_err(|e| SessionKeyErr::Io(e.to_string()))?;
+            use std::os::unix::fs::OpenOptionsExt;
+            opts.mode(0o400);
         }
-        f.sync_all().map_err(|e| SessionKeyErr::Io(e.to_string()))?;
+        let mut f = opts
+            .open(&tmp_path)
+            .map_err(|e| SessionKeyErr::Io(e.to_string()))?;
+
+        let write_res = (|| -> Result<(), SessionKeyErr> {
+            f.write_all(key.as_bytes())
+                .map_err(|e| SessionKeyErr::Io(e.to_string()))?;
+            f.sync_all()
+                .map_err(|e| SessionKeyErr::Io(e.to_string()))?;
+            Ok(())
+        })();
         drop(f);
-        std::fs::rename(&tmp_path, path).map_err(|e| SessionKeyErr::Io(e.to_string()))?;
-        if let Ok(dir) = std::fs::File::open(parent) {
+        if let Err(err) = write_res {
+            let _ = std::fs::remove_file(&tmp_path);
+            return Err(err);
+        }
+
+        if let Err(err) = std::fs::rename(&tmp_path, path) {
+            let _ = std::fs::remove_file(&tmp_path);
+            return Err(SessionKeyErr::Io(err.to_string()));
+        }
+
+        #[cfg(unix)]
+        {
+            let dir = std::fs::File::open(parent)
+                .map_err(|e| SessionKeyErr::Io(e.to_string()))?;
             dir.sync_all()
                 .map_err(|e| SessionKeyErr::Io(e.to_string()))?;
         }

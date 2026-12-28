@@ -8,6 +8,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 UL_DIR="${1:-$REPO_ROOT/redox-userland}"
 OUT_DIR="$UL_DIR/out"
+LD_BIN="$(command -v ld.bfd || command -v ld)"
 
 mkdir -p "$OUT_DIR"
 
@@ -22,7 +23,7 @@ for bin in redox_pipid temple_shell; do
   rustc --edition 2021 --crate-type bin -O \
     -C panic=abort -C opt-level=s -C relocation-model=static \
     -C link-self-contained=no \
-    -C linker=ld.bfd -C linker-flavor=ld \
+    -C "linker=$LD_BIN" -C linker-flavor=ld \
     -C link-arg=-m -C link-arg=elf_x86_64 \
     -C link-arg=-static -C link-arg=--no-dynamic-linker -C link-arg=--build-id=none \
     -C link-arg=--gc-sections -C link-arg=-s -C link-arg="-T$UL_DIR/linker.ld" \

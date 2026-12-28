@@ -17,6 +17,6 @@ jobs:
       - name: Run workspace test suite (154 tests, 0 external deps)
         run: cargo test --workspace --locked
       - name: Build #![no_std] UEFI Boot Deck (x86_64-unknown-uefi)
-        run: cargo build --manifest-path boot/temple-redox-uefi/Cargo.toml --release --target x86_64-unknown-uefi
+        run: cargo build --manifest-path boot/temple-redox-uefi/Cargo.toml --release --locked --target x86_64-unknown-uefi
       - name: Build static #![no_std] Ring-3 Redox OS ELF64 binaries
         run: bash scripts/build-redox-userland-elf64.sh
