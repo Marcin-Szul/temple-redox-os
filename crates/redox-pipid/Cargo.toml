@@ -1,0 +1,8 @@
+[package]
+name = "redox-pipid"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+temple-wire = { path = "../temple-wire" }
+temple-fuses = { path = "../temple-fuses" }

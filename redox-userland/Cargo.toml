@@ -1,0 +1,27 @@
+[package]
+name = "temple-redox-userland"
+version = "0.2.0"
+edition = "2021"
+
+[features]
+default = []
+redox-bare = []
+
+[lib]
+name = "temple_redox_userland"
+path = "src/lib.rs"
+
+[[bin]]
+name = "redox-pipid"
+path = "src/bin/redox_pipid.rs"
+test = true
+bench = false
+
+[[bin]]
+name = "temple-shell"
+path = "src/bin/temple_shell.rs"
+test = true
+bench = false
+
+[dev-dependencies]
+temple-wire = { path = "../crates/temple-wire" }

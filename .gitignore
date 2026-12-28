@@ -1,0 +1,8 @@
+/target
+/boot/temple-redox-uefi/target
+/redox-userland/out
+.worktrees/
+*.img
+*.img.zst
+*.iso
+session.key

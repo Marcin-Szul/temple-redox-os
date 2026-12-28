@@ -1,0 +1,258 @@
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0002 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+[TEMPLE-REDOX] BOOT START v0.2.0 (UEFI BOOT DECK + REDOX 0.9.0 CHAINLOAD)
+TPW1_HEX:545057310101000000000000002800000054454d504c452d5245444f582d76302e322e307c554546495f424f4f545f4f4b7c46555345533d33ab0348af956fbcabf9ea7b576cbe966ab755f38f
+[TEMPLE-REDOX] DESKTOP READY
+[TEMPLE-REDOX] CHAINLOADING \EFI\REDOX\BOOTX64.EFI
+[TEMPLE-REDOX] LoadImage OK -> StartImage()
+[2J[001;001HFailed to set max mode: InvalidParameter
+WARN - Failed to get EFI EDID from handle Handle(1052233368): Unsupported
+Redox OS Bootloader 1.0.0 on x86_64/UEFI
+Looking for RedoxFS:
+ - Acpi(PNP0A03,0x0)/Pci(0x1F,0x2)/Sata(0x0,0x0)/HD(0x1,GPT,38675A57-9BCF-466B-9828-C2A8C65DF8FF)
+ - Acpi(PNP0A03,0x0)/Pci(0x1F,0x2)/Sata(0x0,0x0)/HD(0x3,GPT,8ACADF59-9520-4D08-939E-1C21C16197BF)
+RedoxFS f9331a13-bda0-47c3-88e2-0773447738a6: 509 MiB
+
+Output 0, best resolution: 1024x768
+Arrow keys and enter select mode
+
+ [012;002H2048x2048   1:1  [013;002H2560x1600   8:5  [014;002H2000x2000   1:1  [015;002H2560x1440  16:9  [016;002H2048x1536   4:3  [017;002H1920x1440   4:3  [018;002H1920x1200   8:5  [019;002H1920x1080  16:9  [020;002H1600x1200   4:3  [021;002H1680x1050   8:5  [022;002H1400x1050   4:3  [023;002H1600x900   16:9  [012;022H1280x1024   5:4  [013;022H1440x900    8:5  [014;022H1280x960    4:3  [015;022H1366x768  683:384[016;022H1360x768   85:48 [017;022H1280x800    8:5  [018;022H1152x870  192:145[019;022H1152x864    4:3  [020;022H1280x768    5:3  [021;022H1280x760   32:19 [022;022H1280x720   16:9  [023;022H[0m[30m[47m1024x768    4:3  [012;042H[0m[37m[40m 960x640    3:2  [013;042H1024x600  128:75 [014;042H 832x624    4:3  [015;042H 800x600    4:3  [016;042H 800x480    5:3  [017;042H 640x480    4:3  [024;001H
+kernel: 0/0 MiBkernel: 0/0 MiBkernel: 0/0 MiB
+initfs: 0/14 MiBinitfs: 0/14 MiBinitfs: 1/14 MiBinitfs: 2/14 MiBinitfs: 3/14 MiBinitfs: 4/14 MiBinitfs: 5/14 MiBinitfs: 6/14 MiBinitfs: 7/14 MiBinitfs: 8/14 MiBinitfs: 9/14 MiBinitfs: 10/14 MiBinitfs: 11/14 MiBinitfs: 12/14 MiBinitfs: 13/14 MiBinitfs: 14/14 MiBinitfs: 14/14 MiB
+Starting graphical debug
+Framebuffer 1024x768 stride 1024 at 80000000 mapped to FFFF800080000000
+kernel::log:INFO -- Logger initialized.
+kernel::arch::x86_64::start:INFO -- Redox OS starting...
+kernel::arch::x86_64::start:INFO -- Kernel: 3E428000:3E5099F0
+kernel::arch::x86_64::start:INFO -- Stack: 3E50D000:3E52D000
+kernel::arch::x86_64::start:INFO -- Env: 3E421000:3E421100
+kernel::arch::x86_64::start:INFO -- RSDP: 3FC35000:3FC35024
+kernel::arch::x86_64::start:INFO -- Areas: 3E27A030:3E280030
+kernel::arch::x86_64::start:INFO -- Bootstrap: 3C483000:3D36A000
+kernel::arch::x86_64::rmm:WARN -- 0:87000 overlaps with real mode 0:100000
+kernel::arch::x86_64::rmm:INFO -- 0:87000 moved to 100000:0
+kernel::arch::x86_64::rmm:WARN -- 87000:1000 overlaps with real mode 0:100000
+kernel::arch::x86_64::rmm:INFO -- 87000:1000 moved to 100000:0
+kernel::arch::x86_64::rmm:WARN -- 88000:18000 overlaps with real mode 0:100000
+kernel::arch::x86_64::rmm:INFO -- 88000:18000 moved to 100000:0
+kernel::arch::x86_64::rmm:INFO -- Memory: 987 MB
+kernel::arch::x86_64::rmm:INFO -- Permanently used: 2056 KB
+kernel::memory:INFO -- Initial freelist consistent
+kernel::arch::x86_64::alternative:INFO -- self-modifying features: KcpuFeatures(SMAP | FSGSBASE | XSAVE | XSAVEOPT)
+kernel::arch::x86_64::alternative:INFO -- feature xsave origcode [48, f, ae, 1, 48, f, ae, f, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90]
+kernel::arch::x86_64::alternative:INFO -- feature xsaveopt origcode [b8, ff, ff, ff, ff, 89, c2, 48, f, ae, 21, 48, f, ae, 2f, f, 1f, 80, 0, 0, 0, 0]
+kernel::arch::x86_64::alternative:INFO -- feature fsgsbase origcode [b9, 0, 1, 0, c0, 48, 8b, 56, 40, 89, d0, 48, c1, ea, 20, f, 30, b9, 2, 1, 0, c0, 48, 8b, 56, 48, 89, d0, 48, c1, ea, 20, f, 30, 90, 90, 90, 90, 90, 90, 90, 90]
+kernel::arch::x86_64::alternative:INFO -- feature fsgsbase origcode [b9, 1, 1, 0, c0, f, 32, 48, c1, e2, 20, 48, 9, c2]
+kernel::arch::x86_64::alternative:INFO -- feature fsgsbase origcode [b9, 1, 1, 0, c0, f, 32, 48, c1, e2, 20, 48, 9, c2]
+kernel::arch::x86_64::alternative:INFO -- feature fsgsbase origcode [b9, 1, 1, 0, c0, f, 32, 48, c1, e2, 20, 48, 9, c2]
+kernel::arch::x86_64::alternative:INFO -- feature smap origcode [31, c0, 48, 89, d1, f3, a4, c3, 90, 90, 90, 90, 90, 90]
+kernel::arch::x86_shared::device::local_apic:INFO -- Detected x2APIC
+kernel::acpi:INFO -- RSDP: RSDP { signature: [82, 83, 68, 32, 80, 84, 82, 32], _checksum: 177, _oemid: [66, 79, 67, 72, 83, 32], revision: 2, rsdt_address: 1072431220, _length: 36, xsdt_address: 1072431336, _extended_checksum: 201, _reserved: [0, 0, 0] }
+XSDT:
+  APIC: FEE00000: 1
+    X2APIC 0
+      LocalApic(MadtLocalApic { processor: 0, id: 0, flags: 1 })
+        This is my local APIC
+      LocalApic(MadtLocalApic { processor: 1, id: 1, flags: 1 })
+        AP 1: IPI... SIPI... Wait... Trampoline...kernel::arch::x86_shared::device::tsc:INFO -- Detected KVM paravirtualization support, features KvmFeatureBits(CLOCKSOURCE | CLOCKSOURCE2 | CLOCKSOURCE_STABLE | 0x7ef2)
+ Ready
+      IoApic(MadtIoApic { id: 0, _reserved: 0, address: 4273995776, gsi_base: 0 })
+      IntSrcOverride(MadtIntSrcOverride { bus_source: 0, irq_source: 0, gsi_base: 2, flags: 0 })
+      IntSrcOverride(MadtIntSrcOverride { bus_source: 0, irq_source: 5, gsi_base: 5, flags: 13 })
+      IntSrcOverride(MadtIntSrcOverride { bus_source: 0, irq_source: 9, gsi_base: 9, flags: 13 })
+      IntSrcOverride(MadtIntSrcOverride { bus_source: 0, irq_source: 10, gsi_base: 10, flags: 13 })
+      IntSrcOverride(MadtIntSrcOverride { bus_source: 0, irq_source: 11, gsi_base: 11, flags: 13 })
+      Unknown(4)
+  HPET: 0
+kernel::arch::x86_shared::device:INFO -- Initializing system timer
+kernel::arch::x86_shared::device:INFO -- TSC used as system clock source
+HPET Before Init
+HPET @ 0xfed00000
+  caps: 0x9896808086a201
+    clock period: 10000000
+    ID: 0x8086
+    LEG_RT_CAP: true
+    COUNT_SIZE_CAP: true
+    timers: 2
+    revision: 1
+  config: 0x0
+  interrupt status: 0x0
+  counter: 0x0
+  T0 caps: 0xff010400000030
+    interrupt routing: 0xff0104
+    flags: 0x30
+  T0 comparator: 0xffffffffffffffff
+HPET After Init
+HPET @ 0xfed00000
+  caps: 0x9896808086a201
+    clock period: 10000000
+    ID: 0x8086
+    LEG_RT_CAP: true
+    COUNT_SIZE_CAP: true
+    timers: 2
+    revision: 1
+  config: 0x3
+  interrupt status: 0x0
+  counter: 0x2ea55c
+  T0 caps: 0xff01040000003c
+    interrupt routing: 0xff0104
+    flags: 0x3c
+  T0 comparator: 0x442ef0
+kernel::arch::x86_shared::device:INFO -- HPET used as system timer
+kernel::arch::x86_shared::device:INFO -- Initializing RTC
+kernel::arch::x86_shared::device:INFO -- Initializing serial
+kernel::arch::x86_shared::device:INFO -- Finished initializing devices
+kernel:INFO -- AP #1: Ok(ProcessId(0))
+kernel:INFO -- BSP: Ok(ProcessId(0)) 2
+kernel:INFO -- Env: Ok("REDOXFS_BLOCK=0000000000000000\nREDOXFS_UUID=f9331a13-bda0-47c3-88e2-0773447738a6\nFRAMEBUFFER_ADDR=0000000080000000\nFRAMEBUFFER_VIRT=ffff800080000000\nFRAMEBUFFER_WIDTH=0000000000000400\nFRAMEBUFFER_HEIGHT=0000000000000300\nFRAMEBUFFER_STRIDE=0000000000000400\n")
+kernel::syscall::process:INFO -- Bootstrap entry point: 3000
+Failed to create inputd.log: No such device (os error 19)
+Failed to create inputd.ansi.log: No such device (os error 19)
+vesad: 1024x768 stride 1024 at 0x80000000
+[3m[38;5;15m2026-12-28T02-06-20.860[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@inputd[39m:143 [1m[38;5;12mINFO[m[39m] [1m[38;5;15minputd: handle/display/vesa channel has been opened[m[39m
+Finished graphical debug
+[3m[38;5;15m2026-12-28T02-06-20.878[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@inputd[39m:143 [1m[38;5;12mINFO[m[39m] [1m[38;5;15minputd: handle/display/vesa channel has been opened[m[39m
+[3m[38;5;15m2026-12-28T02-06-20.884[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@inputd[39m:143 [1m[38;5;12mINFO[m[39m] [1m[38;5;15minputd: consumer/1 channel has been opened[m[39m
+[3m[38;5;15m2026-12-28T02-06-20.889[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@inputd[39m:143 [1m[38;5;12mINFO[m[39m] [1m[38;5;15minputd: consumer/2 channel has been opened[m[39m
+logd: opening "/scheme/debug"
+logd: opening "/scheme/fbcon/1"
+logd: ready for logging on log:
+[3m[38;5;15m2026-12-28T02-06-20.903[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ps2d[39m:54 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mps2d: using keymap 'us'[m[39m
+[3m[38;5;15m2026-12-28T02-06-20.909[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@inputd[39m:143 [1m[38;5;12mINFO[m[39m] [1m[38;5;15minputd: producer channel has been opened[m[39m
+[3m[38;5;15m2026-12-28T02-06-20.962[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid::cfg_access[39m:147 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mMCFG Mcfg { name: [77, 67, 70, 71], length: 60, revision: 1, checksum: 92, oem_id: [66, 79, 67, 72, 83, 32], oem_table_id: [66, 88, 80, 67, 32, 32, 32, 32], oem_revision: 1, creator_id: [66, 88, 80, 67], creator_revision: 1, _rsvd: [0, 0, 0, 0, 0, 0, 0, 0] } ALLOCS PcieAllocs([PcieAlloc { base_addr: 3758096384, seg_group_num: 0, start_bus: 0, end_bus: 255, _rsvd: [0, 0, 0, 0] }])[m[39m
+[3m[38;5;15m2026-12-28T02-06-20.986[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:214 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI SG-BS:DV.F VEND:DEVI CL.SC.IN.RV[m[39m
+[3m[38;5;15m2026-12-28T02-06-20.994[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-00:00.0 8086:29C0 06.00.00.00 6[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.001[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-00:01.0 1234:1111 03.00.00.02 3[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.008[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-00:02.0 1B36:000C 06.04.00.00 6[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.015[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-00:02.1 1B36:000C 06.04.00.00 6[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.022[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-00:02.2 1B36:000C 06.04.00.00 6[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.029[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-00:02.3 1B36:000C 06.04.00.00 6[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.038[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-00:1f.0 8086:2918 06.01.00.02 6[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.047[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-00:1f.2 8086:2922 01.06.01.02 1 SATA AHCI[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.055[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:104 [1m[38;5;12mINFO[m[39m] [1m[38;5;15m    BAR 4=P7040 5=81940000[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.063[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid::driver_handler[39m:44 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCID SPAWN "/scheme/initfs/lib/drivers/ahcid"[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.075[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid[39m:46 [1m[38;5;12mINFO[m[39m] [1m[38;5;15m + AHCI pci-00-00-1f.2 on: 4=P7040 5=81940000 IRQ: 10[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.082[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid::ahci[39m:23 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpci-00-00-1f.2_ahci-0: SATA[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.083[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-00:1f.3 8086:2930 0C.05.00.02 12[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.099[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid::ahci::hba[39m:216 [1m[38;5;12mINFO[m[39m] [1m[38;5;15m   + Serial: QM00001 Firmware: 2.5+ Model: QEMU HARDDISK 48-bit LBA Size: 512 MB[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.106[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-01:00.0 1B36:000E 06.04.00.00 6[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.116[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid::ahci[39m:23 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpci-00-00-1f.2_ahci-1: None[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.131[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid::ahci[39m:23 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpci-00-00-1f.2_ahci-2: None[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.138[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid::ahci[39m:23 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpci-00-00-1f.2_ahci-3: None[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.132[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-03:00.0 1B36:000D 0C.03.30.01 12 XHCI[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.154[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid::ahci[39m:23 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpci-00-00-1f.2_ahci-4: None[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.164[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid::ahci[39m:23 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpci-00-00-1f.2_ahci-5: None[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.166[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-04:00.0 1AF4:1045 00.FF.00.01 0[m[39m
+[3m[38;5;15m2026-12-28T02-06-21.226[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-02:01.0 8086:100E 02.00.00.03 2[m[39m
+failed to initialize livedisk scheme: either livedisk phys (0) or size (0) was zero
+Error: failed to start daemon: I/O error
+
+Stack backtrace:
+   0: <unknown>
+redoxfs: found scheme /scheme/disk.pci-00-00-1f.2_ahci
+redoxfs: found path /scheme/disk.pci-00-00-1f.2_ahci/0
+redoxfs: opening /scheme/disk.pci-00-00-1f.2_ahci/0
+redoxfs: failed to open filesystem /scheme/disk.pci-00-00-1f.2_ahci/0: No such file or directory
+redoxfs: found path /scheme/disk.pci-00-00-1f.2_ahci/0p0
+redoxfs: opening /scheme/disk.pci-00-00-1f.2_ahci/0p0
+redoxfs: failed to open filesystem /scheme/disk.pci-00-00-1f.2_ahci/0p0: No such file or directory
+redoxfs: found path /scheme/disk.pci-00-00-1f.2_ahci/0p1
+redoxfs: opening /scheme/disk.pci-00-00-1f.2_ahci/0p1
+redoxfs: failed to open filesystem /scheme/disk.pci-00-00-1f.2_ahci/0p1: No such file or directory
+redoxfs: found path /scheme/disk.pci-00-00-1f.2_ahci/0p2
+redoxfs: opening /scheme/disk.pci-00-00-1f.2_ahci/0p2
+redoxfs: opened filesystem on /scheme/disk.pci-00-00-1f.2_ahci/0p2 with uuid f9331a13-bda0-47c3-88e2-0773447738a6
+redoxfs: filesystem on /scheme/disk.pci-00-00-1f.2_ahci/0p2 matches uuid f9331a13-bda0-47c3-88e2-0773447738a6
+redoxfs: mounted filesystem on /scheme/disk.pci-00-00-1f.2_ahci/0p2 to file:
+rm: cannot remove '/tmp': No such file or directory
+ptyd daemon ready
+[3m[38;5;15m2026-12-28T02-06-22.865[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid::cfg_access[39m:147 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mMCFG Mcfg { name: [77, 67, 70, 71], length: 60, revision: 1, checksum: 92, oem_id: [66, 79, 67, 72, 83, 32], oem_table_id: [66, 88, 80, 67, 32, 32, 32, 32], oem_revision: 1, creator_id: [66, 88, 80, 67], creator_revision: 1, _rsvd: [0, 0, 0, 0, 0, 0, 0, 0] } ALLOCS PcieAllocs([PcieAlloc { base_addr: 3758096384, seg_group_num: 0, start_bus: 0, end_bus: 255, _rsvd: [0, 0, 0, 0] }])[m[39m
+[3m[38;5;15m2026-12-28T02-06-22.897[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:214 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI SG-BS:DV.F VEND:DEVI CL.SC.IN.RV[m[39m
+[3m[38;5;15m2026-12-28T02-06-22.907[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-00:00.0 8086:29C0 06.00.00.00 6[m[39m
+[3m[38;5;15m2026-12-28T02-06-22.918[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-00:01.0 1234:1111 03.00.00.02 3[m[39m
+[3m[38;5;15m2026-12-28T02-06-22.931[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:104 [1m[38;5;12mINFO[m[39m] [1m[38;5;15m    BAR 0=80000000 2=81945000[m[39m
+[3m[38;5;15m2026-12-28T02-06-22.948[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid::driver_handler[39m:44 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCID SPAWN "/usr/lib/drivers/bgad"[m[39m
+ + BGA pci-00-00-01.0 on: 0=80000000 2=81945000
+   - BGA 1024x768
+[3m[38;5;15m2026-12-28T02-06-23.042[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@inputd[39m:143 [1m[38;5;12mINFO[m[39m] [1m[38;5;15minputd: producer channel has been opened[m[39m
+Resizing framebuffer 0 to 1024, 768 stride 1024
+Display is already 1024, 768
+Display is already 1024, 768
+Display is already 1024, 768
+[3m[38;5;15m2026-12-28T02-06-23.065[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-00:02.0 1B36:000C 06.04.00.00 6[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.075[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-00:02.1 1B36:000C 06.04.00.00 6[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.084[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-00:02.2 1B36:000C 06.04.00.00 6[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.092[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-00:02.3 1B36:000C 06.04.00.00 6[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.105[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-00:1f.0 8086:2918 06.01.00.02 6[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.122[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-00:1f.2 8086:2922 01.06.01.02 1 SATA AHCI[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.133[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-00:1f.3 8086:2930 0C.05.00.02 12[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.142[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-01:00.0 1B36:000E 06.04.00.00 6[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.156[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-03:00.0 1B36:000D 0C.03.30.01 12 XHCI[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.182[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:104 [1m[38;5;12mINFO[m[39m] [1m[38;5;15m    BAR 0=0000000081400000[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.192[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid::driver_handler[39m:44 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCID SPAWN "/usr/lib/drivers/xhcid"[m[39m
+ + XHCI pci-00-03-00.0 on: 0=0000000081400000 IRQ: 11
+[3m[38;5;15m2026-12-28T02-06-23.265[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@xhcid::xhci[39m:299 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mxHC max slots: 64, max ports: 8[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.277[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-04:00.0 1AF4:1045 00.FF.00.01 0[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.289[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@xhcid::xhci[39m:434 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mXHCI initialized.[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.305[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@xhcid::xhci[39m:524 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mXHCI Port 0: 202A0, State 5, Speed 0, Flags PORT_PP | PORT_CSC[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.306[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 00-02:01.0 8086:100E 02.00.00.03 2[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.316[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@xhcid::xhci[39m:524 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mXHCI Port 1: 202A0, State 5, Speed 0, Flags PORT_PP | PORT_CSC[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.329[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:104 [1m[38;5;12mINFO[m[39m] [1m[38;5;15m    BAR 0=81600000 1=P6000[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.340[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@xhcid::xhci[39m:524 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mXHCI Port 2: 202A0, State 5, Speed 0, Flags PORT_PP | PORT_CSC[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.349[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid::driver_handler[39m:44 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCID SPAWN "/usr/lib/drivers/e1000d"[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.359[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@xhcid::xhci[39m:524 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mXHCI Port 3: 202A0, State 5, Speed 0, Flags PORT_PP | PORT_CSC[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.397[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@xhcid::xhci[39m:524 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mXHCI Port 4: 202A0, State 5, Speed 0, Flags PORT_PP | PORT_CSC[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.417[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@xhcid::xhci[39m:524 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mXHCI Port 5: 202A0, State 5, Speed 0, Flags PORT_PP | PORT_CSC[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.439[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@xhcid::xhci[39m:524 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mXHCI Port 6: 202A0, State 5, Speed 0, Flags PORT_PP | PORT_CSC[m[39m
+ + E1000 pci-00-02-01.0 on: 0=81600000 1=P6000 IRQ: 11
+   - MAC: 52:54:00:21:67:CB
+   - Link is up with speed 1000 Mb/s
+[3m[38;5;15m2026-12-28T02-06-23.464[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@xhcid::xhci[39m:524 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mXHCI Port 7: 202A0, State 5, Speed 0, Flags PORT_PP | PORT_CSC[m[39m
+DHCP: MAC: 52-54-00-21-67-CB Current IP: Not configured
+DHCP: Sent Discover
+[3m[38;5;15m2026-12-28T02-06-23.864[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@inputd[39m:143 [1m[38;5;12mINFO[m[39m] [1m[38;5;15minputd: consumer/2 channel has been opened[m[39m
+[3m[38;5;15m2026-12-28T02-06-23.873[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@inputd[39m:143 [1m[38;5;12mINFO[m[39m] [1m[38;5;15minputd: handle/display/vesa channel has been opened[m[39m
+########## Redox OS ##########
+# Login with the following:  #
+# `user`                     #
+# `root`:`password`          #
+##############################
+ 
+⏎                                                                                [1mredox login:[0m [?1000l[?1l[J[1mredox login:[0m relibc getrlimit(7, 0x7ffffffffc78): not implemented
+[PIPI-RING3] redox-pipid v0.2.0 starting
+[PIPI-RING3] SCHEME_REGISTERED :pipi (V1 Packet 56B ABI, streaming HMAC-SHA256)
+========================================================================
+  AIONS TEMPLE x REDOX OS v0.2.0  |  REAL REDOX 0.9.0 RING-0 KERNEL     
+  Native Ring-3 Rust (no_std, static ET_EXEC) | MIT Jeremy Soller       
+========================================================================
+[TEMPLE-REDOX-RING3] KERNEL_UNAME: Redox 0.4.1 x86_64
+[TEMPLE-REDOX-RING3] SESSION_KEY: LOADED_32B (fp=2fc792a367839534...)
+[TEMPLE-REDOX-RING3] TRIBUTE_MD: OWNER_PLACEHOLDER_INTACT
+  > # TRIBUTE.MD
+
+[Miejsce zarezerwowane wylacznie na osobisty tekst Marcina Szula]
+[TEMPLE-REDOX-RING3-TPW1] 545057310101000000000000004700000054454d504c452d5245444f582d76302e322e307c4b45524e454c3d5245444f582d302e392e302d52494e47307c534348454d453d706970697c46555345533d337c53544f503d306cef0be3fb778764f9230dac4ab4c287594cbf3b
+[TEMPLE-REDOX-RING3] VFS_PIPI_STATUS: HMAC_SHA256_OK
+  > OP=1 SEQ=1 PAYLOAD=TEMPLE-REDOX-v0.2.0|KERNEL=REDOX-0.9.0-RING0|SCHEME=pipi|FUSES=3|STOP=0
+[TEMPLE-REDOX-RING3] FUSE1_DISK_DENY: DENIED_ERRNO=13
+[TEMPLE-REDOX-RING3] FUSE_ASK_ALLOW: OK(030)
+  > ASK_REPLY_HMAC_OK: PIPI_ACK|RING3_VFS_LIVE|FUSE_JAIL=ARMED|HMAC=SHA256
+[TEMPLE-REDOX-RING3] FUSE_LARGE_512B_HMAC: OK
+[TEMPLE-REDOX-RING3] FUSE3_FORGE_DENY: DENIED_ERRNO=01
+------------------------------------------------------------------------
+[TEMPLE-REDOX-RING3-READY]
+[TEMPLE-REDOX-RING3-EXIT-OK]
+DHCP: Offer IP: [10, 0, 2, 15], Server IP: [10, 0, 2, 2]
+DHCP: Message Type: [2]
+DHCP: Server ID: [10, 0, 2, 2]
+DHCP: Subnet Mask: [255, 255, 255, 0]
+DHCP: Router: [10, 0, 2, 2]
+DHCP: Domain Name Server: [10, 0, 2, 3]
+DHCP: Lease Time: [0, 1, 81, 128]
+DHCP: New IP: 10.0.2.15/24
+DHCP: New Router: default via 10.0.2.2 dev eth0 src 10.0.2.15
+127.0.0.0/8  dev loopback src 127.0.0.1
+10.0.2.0/24  dev eth0 src 10.0.2.15
+DHCP: New DNS: 10.0.2.3
+DHCP: Sent Request
+DHCP: Ack IP: [10, 0, 2, 15], Server IP: [10, 0, 2, 2]

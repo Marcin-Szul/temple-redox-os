@@ -1,0 +1,19 @@
+[package]
+name = "temple-redox-uefi"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "TEMPLE x REDOX OS v0.1.0 — Standalone #![no_std] UEFI live OS & guided USB installer (0 external crates)"
+
+[[bin]]
+name = "temple-redox-uefi"
+path = "src/main.rs"
+test = false
+bench = false
+
+[profile.release]
+panic = "abort"
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = "symbols"
