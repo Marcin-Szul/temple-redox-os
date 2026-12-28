@@ -1283,11 +1283,16 @@ fn render(c: &mut Canvas, app: &AppState) {
                     }
                 }
             } else {
-                c.draw_str(pad + 20, top_y + 48, "# TRIBUTE.MD", C_GOLD);
-                c.draw_str(pad + 20, top_y + 82, "Not everyone has to be understood right away.", C_TEXT);
-                c.draw_str(pad + 20, top_y + 104, "Some are simply too brilliant to be understood at first.", C_TEXT);
-                c.draw_str(pad + 20, top_y + 136, "Terry - respect, and rest in peace, brother.", C_CYAN);
-                c.draw_str(pad + 20, top_y + 168, "-- Marcin Szul", C_GOLD);
+                c.draw_str(pad + 20, top_y + 46, "# TRIBUTE.MD", C_GOLD);
+                c.draw_str(pad + 20, top_y + 74, "## For Terry A. Davis (TempleOS)", C_CYAN);
+                c.draw_str(pad + 20, top_y + 98, "Not everyone has to be understood right away.", C_TEXT);
+                c.draw_str(pad + 20, top_y + 120, "Some are simply too brilliant to be understood at first.", C_TEXT);
+                c.draw_str(pad + 20, top_y + 144, "Terry - respect, and rest in peace, brother.", C_TEXT);
+                c.draw_str(pad + 20, top_y + 180, "## For Jeremy Soller (Redox OS)", C_CYAN);
+                c.draw_str(pad + 20, top_y + 204, "Don't give up, brother.", C_TEXT);
+                c.draw_str(pad + 20, top_y + 226, "Your idea is fantastic and it's just getting born -", C_TEXT);
+                c.draw_str(pad + 20, top_y + 248, "don't let it die.", C_TEXT);
+                c.draw_str(pad + 20, top_y + 282, "-- Marcin Szul", C_GOLD);
             }
             c.draw_str(pad + 20, top_y + content_h - 42, "Read-only for AI agents. Edit directly on FAT32 USB: \\TEMPLE\\TRIBUTE.MD", C_MUTED);
         }

@@ -136,7 +136,7 @@ mod bare {
             }
         };
 
-        let mut trib = [0u8; 256];
+        let mut trib = [0u8; 512];
         match read_file_bytes(&["file:/temple/TRIBUTE.MD", "/temple/TRIBUTE.MD"], &mut trib) {
             Ok(n) => {
                 out.writeln("[TEMPLE-REDOX-RING3] TRIBUTE_MD: OWNER_PLACEHOLDER_INTACT");

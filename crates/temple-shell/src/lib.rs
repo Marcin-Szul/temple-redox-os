@@ -34,7 +34,7 @@ Quick Links:
 ";
 
 pub const TRIBUTE_MD_PLACEHOLDER: &str =
-    "# TRIBUTE.MD\n\nNot everyone has to be understood right away.\nSome are simply too brilliant to be understood at first.\n\nTerry - respect, and rest in peace, brother.\n\n-- Marcin Szul\n";
+    "# TRIBUTE.MD\n\n## For Terry A. Davis (TempleOS)\n\nNot everyone has to be understood right away.\nSome are simply too brilliant to be understood at first.\n\nTerry - respect, and rest in peace, brother.\n\n## For Jeremy Soller (Redox OS)\n\nDon't give up, brother.\nYour idea is fantastic and it's just getting born - don't let it die.\n\n-- Marcin Szul\n";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PipiLinkState {
@@ -727,7 +727,7 @@ mod tests {
     fn tribute_placeholder_is_exact_and_readable() {
         assert_eq!(
             TRIBUTE_MD_PLACEHOLDER,
-            "# TRIBUTE.MD\n\nNot everyone has to be understood right away.\nSome are simply too brilliant to be understood at first.\n\nTerry - respect, and rest in peace, brother.\n\n-- Marcin Szul\n"
+            "# TRIBUTE.MD\n\n## For Terry A. Davis (TempleOS)\n\nNot everyone has to be understood right away.\nSome are simply too brilliant to be understood at first.\n\nTerry - respect, and rest in peace, brother.\n\n## For Jeremy Soller (Redox OS)\n\nDon't give up, brother.\nYour idea is fantastic and it's just getting born - don't let it die.\n\n-- Marcin Szul\n"
         );
         let mut s = shell();
         assert_eq!(s.read_document(TRIBUTE_PATH).unwrap(), TRIBUTE_MD_PLACEHOLDER);

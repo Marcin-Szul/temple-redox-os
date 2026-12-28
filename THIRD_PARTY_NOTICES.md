@@ -21,4 +21,4 @@ engineering legacy of **Terry A. Davis (1969–2018)**, creator of **TempleOS**.
 No non-MIT code is copied into this repository.
 
 ## 4. `TRIBUTE.MD`
-`TRIBUTE.MD` contains Marcin Szul's personal dedication to Terry A. Davis.
+`TRIBUTE.MD` contains Marcin Szul's personal dedications to Terry A. Davis (TempleOS) and Jeremy Soller (Redox OS).

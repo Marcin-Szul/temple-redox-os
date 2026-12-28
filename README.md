@@ -5,7 +5,11 @@
 
 **A pure-Rust, MIT-licensed tribute combining the simplicity of Terry A. Davis's `DolDoc` workflow with the unmodified upstream [Redox OS 0.9.0](https://gitlab.redox-os.org/redox-os/redox) Ring-0 microkernel (by Jeremy Soller & contributors).**
 
-> *"Not everyone has to be understood right away. Some are simply too brilliant to be understood at first. Terry — respect, and rest in peace, brother."* — **Marcin Szul** ([`TRIBUTE.MD`](./TRIBUTE.MD))
+> **For Terry A. Davis (TempleOS):** *"Not everyone has to be understood right away. Some are simply too brilliant to be understood at first. Terry — respect, and rest in peace, brother."*
+>
+> **For Jeremy Soller (Redox OS):** *"Don't give up, brother. Your idea is fantastic and it's just getting born — don't let it die."*
+>
+> — **Marcin Szul** ([`TRIBUTE.MD`](./TRIBUTE.MD))
 
 ---
 
